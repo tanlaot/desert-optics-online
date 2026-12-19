@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="vi">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DESERT OPTICS V1.2.2 • Trạm A-3</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle fill='%23ffbc38' cx='20' cy='20' r='19'/%3E%3Ccircle fill='%23151718' cx='20' cy='20' r='10'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./fonts.css"><link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="view" aria-label="Trạm A-3 trên sa mạc, năm 1978"></canvas>
+<section id="home" hidden>
+ <header><div class="brand"><svg viewBox="0 0 40 40" width="36" fill="currentColor"><path id="iris" d="M18 2a18 18 0 0 0-14 9h19z"/></svg><span>TRẠM A-3</span><i></i>1978</div>
+ <div class="tools"><button class="square sound" aria-label="Âm thanh" title="Bật / tắt âm thanh"></button><button class="square settings" aria-label="Cài đặt" title="Cài đặt" data-icon="gear"></button><button class="square expand" aria-label="Toàn màn hình" title="Toàn màn hình" data-icon="expand"></button></div></header>
+ <main>
+ <h1><span>DESERT</span><span>OPTICS</span></h1>
+ <div id="modes">
+ <button class="action primary" id="runner"><i data-icon="run"></i>Kẻ ngoại lai<i class="end" data-icon="arrows"></i></button>
+ <button class="action" id="online"><i data-icon="arrows"></i>Online<small>1 VS 1</small></button>
+ <button class="action" id="sniper"><i data-icon="eye"></i>Xạ thủ<i class="end" data-icon="arrows"></i></button>
+ </div>
+ </main>
+ <footer><button class="guide" id="help"><i data-icon="book"></i>Hướng dẫn</button>
+ <div class="weather"><button id="prev" aria-label="Thời điểm trước" data-icon="left"></button><div><i id="sun"></i><span id="day"></span></div><button id="next" aria-label="Thời điểm tiếp theo" data-icon="right"></button></div></footer>
+</section>
+<section id="hud" hidden>
+ <div id="scope"><div id="ticks"></div></div>
+ <header><div class="status"><b id="mode"></b><strong id="score"></strong><small id="streak"></small></div>
+ <div class="tools"><button class="square sound" aria-label="Âm thanh"></button><button id="pause" class="square" data-icon="pause" aria-label="Tạm dừng"></button></div></header>
+
+ <div id="network" hidden></div><div id="threat"><span id="threatText"></span><div id="meter"><i></i></div></div>
+ <div id="stain"></div>
+ <button id="stick" aria-label="Cần di chuyển"><i></i></button>
+ <button id="dash" aria-label="Bứt tốc">BỨT TỐC</button>
+ <button id="rounds" aria-label="Nạp đạn"><strong id="ammo">5 / 5</strong><span id="reserve"></span></button>
+ <button id="emit" aria-label="Bắn">BẮN</button>
+ <div id="tip"></div>
+ <footer><button class="square settings" data-icon="gear" aria-label="Cài đặt"></button><div class="lensTools"><button id="resetView" class="square" title="Góc nhìn ban đầu (Home)" aria-label="Góc nhìn ban đầu" data-icon="home"></button><div class="zoom"><button id="less" data-icon="minus" aria-label="Thu nhỏ"></button><b id="zoom"></b><button id="more" data-icon="plus" aria-label="Phóng to"></button></div></div></footer>
+</section>
+<div id="overlay" hidden><section id="panel" role="dialog" aria-modal="true" aria-labelledby="title"><div class="head"><h2 id="title"></h2><button id="close" class="square" data-icon="close" aria-label="Đóng"></button></div>
+<div id="room" hidden>
+<div id="connect"><p>Hai người trên hai thiết bị. Không giới hạn thời gian.</p>
+<button class="action primary center" id="create">Tạo phòng</button>
+<div class="join"><input id="code" inputmode="numeric" placeholder="Mã 6 số" maxlength="6" aria-label="Mã phòng"><button id="join">Tham gia</button></div></div>
+<div id="lobby" hidden><label>MÃ PHÒNG</label><button id="copy"><strong id="digits"></strong> Sao chép</button>
+<p id="players"></p><div class="group"><button id="chooseRun">Kẻ ngoại lai</button><button id="chooseShot">Xạ thủ</button></div>
+<p>Đổi vai sau mỗi vòng. Cả hai nhấn sẵn sàng để bắt đầu.</p>
+<button id="readyBtn" class="action primary center">Sẵn sàng</button>
+<button id="leave" class="action center">Rời phòng</button></div>
+<p id="notice" role="status"></p></div>
+<div id="menu" hidden><button class="action primary" id="resume"><i data-icon="play"></i>Tiếp tục</button><button class="action settings"><i data-icon="gear"></i>Cài đặt</button></div>
+<div id="options" hidden>
+<label>Chất lượng đồ họa</label><div id="quality" class="group"><button>Thấp</button><button>Vừa</button><button>Cao</button><button>Ultra</button></div>
+<div class="line volume"><label for="sense">Độ nhạy chuột</label><input type="range" id="sense" min="20" max="200" step="5"><output id="sens"></output></div>
+ <label>Thời điểm</label><div class="group" id="hours"></div>
+<div class="line"><span>Giảm hạt bụi nhỏ</span><button id="calm" class="toggle" aria-label="Giảm hạt bụi nhỏ"></button></div>
+ <div class="line"><span>Bão cát</span><span class="fixedRule" id="storm">Luôn bật</span></div>
+<div class="line"><span>Nhòe viền ống kính</span><button class="toggle" id="blur" aria-label="Nhòe viền ống kính"></button></div>
+<div class="line"><span>Rung khi kẻ ngoại lai trúng đạn</span><button class="toggle" id="shake" aria-label="Rung khi kẻ ngoại lai trúng đạn"></button></div>
+<div class="line"><span>Độ giật</span><span class="fixedRule" id="strength"></span></div>
+ <div class="line"><span>Âm thanh</span><button class="toggle" id="audio" aria-label="Âm thanh"></button></div>
+<div class="line volume"><label for="volume">Âm lượng</label><input id="volume" type="range" min="0" max="100"><output id="vol"></output></div>
+<button class="action center" id="audition"><i data-icon="play"></i>Nghe thử tiếng bắn</button>
+</div>
+<div id="rules" hidden>
+<h3>ONLINE</h3><p>Gửi mã cho người thứ hai, chọn vai và cùng sẵn sàng. Mỗi vòng thắng được một điểm. Tường chắn vỡ theo từng mảnh, đạn có thể bay qua lỗ đã mở.</p><h3>KẺ NGOẠI LAI</h3>
+<p>Chạy từ cuối thung lũng vào nhà A-3 mà không để bị chặn. Ẩn sau tường để cắt tầm nhìn của xạ thủ AI. Khi thanh cảnh báo đầy, xạ thủ sẽ bắn.</p>
+<p>Dùng WASD hoặc phím mũi tên để chạy, nhấn Shift hoặc phím cách để bứt tốc. Trên điện thoại, kéo cần bên trái và chạm BỨT TỐC.</p>
+<h3>XẠ THỦ</h3>
+<p>Chặn kẻ ngoại lai AI trước khi đối thủ vào nhà. Đạn đi qua giữa ống kính. Di chuột để xoay, cuộn để thu phóng 1× đến 10×. Nhấp chuột hoặc nhấn phím cách để bắn. Nhấn Home để đặt lại góc nhìn.</p>
+<p>Trên điện thoại, kéo để xoay, chụm hai ngón để thu phóng và chạm BẮN. Nếu chuột chưa khóa, giữ và kéo để xoay.</p>
+<p>Mỗi băng có 5 viên. Nhấn R hoặc chạm bộ đếm đạn để nạp sớm. Hết đạn sẽ tự nạp.</p>
+<h3>THỂ LỰC</h3>
+<p>Trúng đầu là hết lượt ngay. Trúng thân khiến nhân vật khựng lại, trúng chân làm chậm bước chạy, còn trúng tay kéo dài thời gian hồi bứt tốc. Khi thể lực về 0, nhân vật ngã và trận đấu kết thúc.</p>
+<p>Nhấn Esc hoặc P để tạm dừng, M để bật hoặc tắt âm thanh. Kính và thùng có thể vỡ. Chơi lại để khôi phục cảnh.</p>
+<p style="font-size:12px">Âm thanh của Michel Baradari (CC BY 3.0), Kenney, rubberduck và Till Behrend. <a style="color:var(--gold)" href="./a/credits.txt" target="_blank" rel="noopener">Tác giả và giấy phép</a></p>
+<button class="action primary center" id="ok">Đã hiểu</button>
+</div>
+<div id="result" hidden><p id="best"></p><div id="total"></div><div id="stats"></div></div>
+<div id="exit" hidden><button class="action" id="restart"><i data-icon="replay"></i>Chơi lại</button><button class="action" id="back"><i data-icon="home"></i>Về màn hình chính</button></div>
+</section></div>
+<div id="load"><div><h2>DESERT <em>OPTICS</em></h2><div id="track"><i></i></div><p id="message" role="status">Đang tải tài nguyên…</p><button class="action primary center" hidden id="recover">Tải lại ở mức thấp</button></div></div>
+<script src="./game.js" defer></script>
+</body></html>
