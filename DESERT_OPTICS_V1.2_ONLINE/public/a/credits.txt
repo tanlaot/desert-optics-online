@@ -1,0 +1,42 @@
+DESERT OPTICS • V1.1
+Three.js and RGBELoader — MIT, see three.txt
+Anton, Be Vietnam Pro and Barlow Condensed — SIL OFL, see the corresponding font licenses.
+
+CC0 1.0 Universal · https://creativecommons.org/publicdomain/zero/1.0/
+Poly Haven · https://polyhaven.com/license
+  Sand 01 — https://polyhaven.com/a/sand_01
+  Rock Face 03 — https://polyhaven.com/a/rock_face_03
+  Approaching Storm — https://polyhaven.com/a/approaching_storm
+ambientCG · https://docs.ambientcg.com/license/
+  Concrete034 — https://ambientcg.com/view?id=Concrete034
+  Metal032 — https://ambientcg.com/view?id=Metal032
+Local copies include base color, tangent-space OpenGL normals and roughness for each surface and the Radiance HDR sky.
+
+Kenney Particle Pack — Kenney Vleugels (Kenney.nl), CC0 1.0
+https://opengameart.org/content/particle-pack-80-sprites
+smoke_03, smoke_05, smoke_08. See kenney.txt.
+Volumetric noise and 3D smoke rendering based on Three.js ImprovedNoise and
+the r174 webgl_volume_cloud example (MIT; see three.txt).
+https://github.com/mrdoob/three.js/blob/r174/examples/webgl_volume_cloud.html
+three-mesh-bvh 0.9.1 — MIT, see three-mesh-bvh.txt • https://github.com/gkjohnson/three-mesh-bvh
+
+Sound design and mixing • DESERT OPTICS
+The following recordings were edited, layered, equalized, retimed, mixed into stereo, and combined with original synthesized effects and reverb.
+
+Michel Baradari (apollo-music.de) — Creative Commons Attribution 3.0 Unported
+https://creativecommons.org/licenses/by/3.0/
+Chaingun, pistol, rifle, shotgun shots (rifle.wav)
+https://opengameart.org/content/chaingun-pistol-rifle-shotgun-shots
+2 High Quality Explosions (explode.wav, explodemini.wav)
+https://opengameart.org/content/2-high-quality-explosions
+The rifle sample was edited for report.wav and action.wav. The explosions are in drum.wav. The low and midrange rumble in report.wav also uses explode.wav.
+
+distant.wav is a filtered stereo remix of report.wav. whiz.wav uses original synthesized air noise.
+
+Additional samples — CC0 1.0 Universal
+Kenney — 50 RPG Sound Effects (metalLatch, metalClick)
+https://opengameart.org/content/50-rpg-sound-effects
+rubberduck — 100 CC0 Metal and Wood SFX (metal hits, metal sheets, wood breaking, cracking and hits)
+https://opengameart.org/content/100-cc0-metal-and-wood-sfx
+Till Behrend — Glass Break
+https://opengameart.org/content/glass-break
